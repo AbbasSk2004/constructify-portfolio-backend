@@ -25,8 +25,8 @@ export function authCookieOptions() {
 
   return {
     httpOnly: true,
-    secure: isProduction ? true : env.cookieSecure,
-    sameSite: isProduction ? 'none' : 'strict',
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax',
     path: '/',
   };
 }
