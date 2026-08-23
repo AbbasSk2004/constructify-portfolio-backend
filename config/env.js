@@ -53,10 +53,7 @@ function databaseConfig() {
 export const env = Object.freeze({
   nodeEnv: process.env.NODE_ENV || 'development',
   port: integer('PORT', 5000),
-  corsOrigins: (process.env.CORS_ORIGINS || '')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean),
+  frontendUrl: required('FRONTEND_URL').replace(/\/+$/, ''),
   database: databaseConfig(),
   dbConnectionLimit: integer('DB_CONNECTION_LIMIT', 10),
   jwtSecret: required('JWT_SECRET'),

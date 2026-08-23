@@ -21,10 +21,12 @@ export function requireAdmin(req, _res, next) {
 }
 
 export function authCookieOptions() {
+  const isProduction = env.nodeEnv === 'production';
+
   return {
     httpOnly: true,
-    secure: env.cookieSecure,
-    sameSite: 'strict',
+    secure: isProduction ? true : env.cookieSecure,
+    sameSite: isProduction ? 'none' : 'strict',
     path: '/',
   };
 }
